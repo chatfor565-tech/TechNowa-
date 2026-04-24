@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNowa | Products</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">TechNowa</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html" class="active">Products</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="menu-hero">
+    <div class="menu-overlay">
+      <h1>Our Products</h1>
+      <p>Discover modern electronics designed for your everyday needs.</p>
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <div class="menu-header">
+      <h2>Featured Electronics</h2>
+      <button class="cart-btn" id="cartButton">🛒 Cart (0)</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <span class="badge">Best Seller</span>
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Wireless Headphones" />
+        <div class="menu-content">
+          <h3>Wireless Headphones</h3>
+          <p>Enjoy premium sound quality, noise isolation, and long battery life for daily use and travel.</p>
+          <div class="product-footer">
+            <span class="price">$45</span>
+            <div class="product-buttons">
+              <button class="add-cart">Add to Cart</button>
+              <button class="details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <span class="badge new">New</span>
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80" alt="Smart Watch" />
+        <div class="menu-content">
+          <h3>Smart Watch</h3>
+          <p>Track your health, monitor fitness activities, and receive notifications directly on your wrist.</p>
+          <div class="product-footer">
+            <span class="price">$60</span>
+            <div class="product-buttons">
+              <button class="add-cart">Add to Cart</button>
+              <button class="details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <span class="badge">Popular</span>
+        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="Bluetooth Speaker" />
+        <div class="menu-content">
+          <h3>Bluetooth Speaker</h3>
+          <p>Portable wireless speaker with strong bass, clear audio performance, and stylish design.</p>
+          <div class="product-footer">
+            <span class="price">$35</span>
+            <div class="product-buttons">
+              <button class="add-cart">Add to Cart</button>
+              <button class="details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <span class="badge">Top Rated</span>
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" alt="Laptop" />
+        <div class="menu-content">
+          <h3>Laptop</h3>
+          <p>Reliable and fast laptop suitable for study, work, online meetings, and everyday productivity.</p>
+          <div class="product-footer">
+            <span class="price">$499</span>
+            <div class="product-buttons">
+              <button class="add-cart">Add to Cart</button>
+              <button class="details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <span class="badge new">New</span>
+        <img src="https://images.unsplash.com/photo-1580894908361-967195033215?auto=format&fit=crop&w=800&q=80" alt="Gaming Keyboard" />
+        <div class="menu-content">
+          <h3>Gaming Keyboard</h3>
+          <p>Modern RGB keyboard with responsive keys and comfortable design for gaming and office use.</p>
+          <div class="product-footer">
+            <span class="price">$40</span>
+            <div class="product-buttons">
+              <button class="add-cart">Add to Cart</button>
+              <button class="details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <span class="badge">Hot Deal</span>
+        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80" alt="Smartphone Stand" />
+        <div class="menu-content">
+          <h3>Smartphone Stand</h3>
+          <p>Adjustable and practical stand for smartphones and tablets, ideal for desks and online classes.</p>
+          <div class="product-footer">
+            <span class="price">$12</span>
+            <div class="product-buttons">
+              <button class="add-cart">Add to Cart</button>
+              <button class="details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 TechNowa. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let cartCount = 0;
+
+      const cartButton = document.getElementById("cartButton");
+      const addToCartButtons = document.querySelectorAll(".add-cart");
+      const detailButtons = document.querySelectorAll(".details-btn");
+
+      addToCartButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          cartCount++;
+          cartButton.textContent = "🛒 Cart (" + cartCount + ")";
+
+          const productCard = this.closest(".menu-card");
+          const productName = productCard.querySelector("h3").textContent;
+
+          showNotification(productName + " added to cart");
+        });
+      });
+
+      detailButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          const productCard = this.closest(".menu-card");
+          const name = productCard.querySelector("h3").textContent;
+          const description = productCard.querySelector("p").textContent;
+          const price = productCard.querySelector(".price").textContent;
+
+          alert(
+            "Product: " + name + "\n" +
+            "Price: " + price + "\n\n" +
+            "Description: " + description
+          );
+        });
+      });
+
+      function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.className = "notification";
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(function () {
+          notification.classList.add("show");
+        }, 100);
+
+        setTimeout(function () {
+          notification.classList.remove("show");
+          setTimeout(function () {
+            notification.remove();
+          }, 300);
+        }, 2000);
+      }
+    });
+  </script>
+
+</body>
+</html>
